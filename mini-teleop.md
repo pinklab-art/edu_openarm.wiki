@@ -35,7 +35,7 @@ mini 노드가 팔마다 Feetech STS3215 서보 8개(관절 7 + 그리퍼)의 �
    ```
 
 5. 캘리브레이션한다. mini 를 OpenArm 영점 자세와 같은 자세로 맞추고, 그리퍼를 끝까지 열고 닫으라는 안내를 따른다.
-   결과는 `config/mini.yaml` 의 `offset_ticks`·`gripper_ticks` 에 저장된다.
+   결과는 `src/openarm_mini/config/mini.yaml` 의 `offset_ticks`·`gripper_ticks` 에 저장된다.
 
    ```bash
    ros2 run openarm_mini calibrate              # 양팔 차례로
