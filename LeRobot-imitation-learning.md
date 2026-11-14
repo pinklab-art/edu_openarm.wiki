@@ -101,6 +101,9 @@ rerun 창에 카메라 2대와 팔 자세가 뜨고, 실행 중에는 policy 가
 Enter 로 실행하면 팔이 지금 자세에서 천천히 policy 의 첫 자세로 간 뒤 따라간다. 다시 Enter 를 치면 명령을 멈추고 팔은 그 자리에 선다.
 관절 한계·속도 제한은 안전 필터가 맡는다.
 
+ACT 는 한 번 추론에 action 을 `chunk_size`(100) 개 예측한다. 그중 몇 개를 쓰고 다시 추론할지(`n_action_steps`)와 temporal ensembling(`temporal_ensemble_coeff`)은 checkpoint 의 `pretrained_model/config.json` 에서 바꾸며, 다시 학습할 필요는 없다. temporal ensembling 을 쓰려면 `n_action_steps` 를 1 로 둔다.
+policy 는 시작할 때 `chunk 100 중 N 사용, temporal ensembling …` 을 찍으므로 바꾼 값이 들어갔는지 여기서 확인한다.
+
 ## 설정
 
 팔, 기록 주기, rerun 표시 여부(`display`), 음성 안내(`play_sounds`), 영상 압축(`video`), 에피소드 수·시간, 카메라 장치·해상도, 기본 데이터셋 이름·작업 설명, 추론 장치(`cuda`·`cpu`)는 `src/openarm_lerobot/config/lerobot.yaml` 에서 바꾼다.
